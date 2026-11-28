@@ -1,0 +1,177 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SMHI",
+        "description": "Konfigurera SMHI-prognos. Hem-positionen är just nu {home_latitude}, {home_longitude}. Stäng av Hem-position om du vill använda egna koordinater.",
+        "data": {
+          "name": "Namn",
+          "use_home_location": "Använd Home Assistant Hem-position",
+          "latitude": "Latitud",
+          "longitude": "Longitud"
+        },
+        "data_description": {
+          "use_home_location": "När detta är på används Home Assistants hemkoordinater och fälten nedan ignoreras.",
+          "latitude": "Används endast när hemposition är avstängd.",
+          "longitude": "Används endast när hemposition är avstängd."
+        }
+      },
+      "confirm": {
+        "title": "Bekräfta SMHI-konfiguration",
+        "description": "SMHI svarade korrekt.\n\nNamn: {name}\nKoordinater: {latitude}, {longitude}\nNärmaste gridpunkt: {grid_point}\nReferenstid: {reference_time}\nSkapad tid: {created_time}"
+      },
+      "sensors": {
+        "title": "Välj sensorgrupper",
+        "description": "Välj vilka valfria sensorgrupper som ska aktiveras.\n\n**Kärnsensorer** (alltid aktiverade): Nederbörd, Moln, Åskprobabilitet, Symbolkod, Metadata\n\n**Valfria sensorer** (beräknade från SMHI-data):\n• Komfort: Upplevd temperatur (känns som)\n• Frost: Riskbedömning och frostdetektering\n• Halka: Varningar för is/snö på vägar\n• Påverkan: Övergripande vädersvårighetsgrad\n• Praktiskt: Rekommendationer för kläder/sömn/träning\n• Termisk: Avancerade komfortindex (värmeindex, humidex, daggpunkt)\n\n⚠️ **Ansvarsfriskrivning**: Valfria sensorer är beräknade värden från SMHI väderdata. De är inte officiella SMHI-prognoser.",
+        "data": {
+          "enable_comfort_sensors": "Komfortsensor",
+          "enable_frost_sensors": "Frostsensorer",
+          "enable_slippery_sensors": "Halksensorer",
+          "enable_impact_sensor": "Påverkanssensor",
+          "enable_practical_sensors": "Praktiska sensorer",
+          "enable_thermal_sensors": "Termiska sensorer"
+        },
+        "data_description": {
+          "enable_comfort_sensors": "Känns som-temperatur som kombinerar vindavkylning och värmeindex",
+          "enable_frost_sensors": "Frostriskprocent (0-100%) och binär frostdetekteringssensor",
+          "enable_slippery_sensors": "Väghalka is/snö riskprocent (0-100%) och binär halksensor",
+          "enable_impact_sensor": "Övergripande vädersvårighetsgrad (0-100%) baserad på temperatur, vind, nederbörd, sikt",
+          "enable_practical_sensors": "Klädesisolering (CLO), sömnkomfort (%) och träningssäkerhet (%) rekommendationer",
+          "enable_thermal_sensors": "Värmeindex, humidex, daggpunktsanalys och värmestressbedömning"
+        }
+      },
+      "reconfigure": {
+        "title": "Konfigurera om SMHI",
+        "description": "Uppdatera koordinaterna för denna SMHI-plats, eller byt tillbaka till Home Assistants hemposition.\n\nNuvarande: {current_latitude}, {current_longitude}\nHome Assistant hem: {home_latitude}, {home_longitude}",
+        "data": {
+          "name": "Namn",
+          "use_home_location": "Använd Home Assistant Hem-position",
+          "latitude": "Latitud",
+          "longitude": "Longitud"
+        },
+        "data_description": {
+          "use_home_location": "När detta är på används Home Assistants hemkoordinater och fälten nedan ignoreras.",
+          "latitude": "Används endast när hemposition är avstängd.",
+          "longitude": "Används endast när hemposition är avstängd."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunde inte ansluta till SMHI. Försök igen senare.",
+      "out_of_bounds": "Koordinaterna ligger utanför SMHI:s giltiga prognosområde.",
+      "invalid_coordinates": "Koordinaterna är ogiltiga.",
+      "unknown": "Oväntat fel vid validering. Kontrollera Home Assistant-loggen."
+    },
+    "abort": {
+      "already_configured": "SMHI är redan konfigurerad för dessa koordinater.",
+      "reconfigure_successful": "SMHI-platsen har uppdaterats."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SMHI-alternativ",
+        "description": "Justera hur ofta data hämtas och vilka valfria sensorgrupper som skapas. När du sparar laddas integrationen om automatiskt.",
+        "sections": {
+          "updates": {
+            "name": "Uppdateringar och data",
+            "description": "Hur mycket prognos som behålls och hur ofta den uppdateras.",
+            "data": {
+              "forecast_timeseries": "Prognossteg att behålla",
+              "scan_interval": "Uppdateringsintervall"
+            },
+            "data_description": {
+              "forecast_timeseries": "Övre gräns för antal prognossteg. SMHI ger cirka 80: varje timme de första cirka 2,5 dygnen, därefter var 6:e och 12:e timme upp till cirka 10 dygn. Standardvärdet 70 täcker cirka 7 dygn.",
+              "scan_interval": "Minuter mellan uppdateringar från SMHI. SMHI publicerar ungefär varje timme, så 30 minuter räcker gott."
+            }
+          },
+          "sensors": {
+            "name": "Sensorgrupper",
+            "description": "Slå på eller av valfria sensorgrupper. Kärnsensorer (nederbörd, moln, åsksannolikhet, symbol, metadata) skapas alltid.",
+            "data": {
+              "enable_comfort_sensors": "Komfort",
+              "enable_frost_sensors": "Frost",
+              "enable_slippery_sensors": "Halka",
+              "enable_impact_sensor": "Väderpåverkan",
+              "enable_practical_sensors": "Praktiskt",
+              "enable_thermal_sensors": "Termisk komfort"
+            },
+            "data_description": {
+              "enable_comfort_sensors": "Upplevd temperatur (vindavkylning och värmeindex).",
+              "enable_frost_sensors": "Frostrisk i procent och en binär frostsensor.",
+              "enable_slippery_sensors": "Risk för is/snö på väg i procent och en binär halksensor.",
+              "enable_impact_sensor": "Sammanlagd vädergrad (0-100%).",
+              "enable_practical_sensors": "Klädsel (CLO), sömnkomfort och träningssäkerhet.",
+              "enable_thermal_sensors": "Värmeindex, humidex, daggpunkt och termiska komfortindex."
+            }
+          }
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "api_problem": {
+        "name": "SMHI API-problem"
+      }
+    },
+    "sensor": {
+      "black_ice_risk": {
+        "state": {
+          "none": "Ingen",
+          "low": "Låg",
+          "moderate": "Måttlig",
+          "high": "Hög",
+          "very_high": "Mycket hög"
+        }
+      },
+      "weather_change_alert": {
+        "state": {
+          "stable": "Stabilt",
+          "minor": "Litet",
+          "moderate": "Måttligt",
+          "significant": "Betydande",
+          "severe": "Kraftigt"
+        }
+      },
+      "exercise_perception": {
+        "state": {
+          "ideal": "Idealt",
+          "safe": "Säkert",
+          "cool": "Svalt",
+          "moderate_risk": "Måttlig risk",
+          "caution_hot": "Varning - varmt",
+          "caution_cold": "Varning - kallt",
+          "high_risk": "Hög risk",
+          "extreme_risk": "Extrem risk",
+          "extreme_danger": "Extrem fara",
+          "high_dehydration_risk": "Hög dehydreringsrisk",
+          "extreme_dehydration_risk": "Extrem dehydreringsrisk",
+          "caution_hydration": "Varning - vätskebalans",
+          "monitor_hydration": "Övervaka vätskebalans",
+          "dry_air_caution": "Varning - torr luft"
+        }
+      },
+      "heat_stress_perception": {
+        "state": {
+          "safe": "Säkert",
+          "caution": "Varning",
+          "extreme_caution": "Extrem försiktighet",
+          "danger": "Fara",
+          "extreme_danger": "Extrem fara"
+        }
+      },
+      "humidity_perception": {
+        "state": {
+          "oppressive": "Kvävande",
+          "very_humid": "Mycket fuktigt",
+          "humid": "Fuktigt",
+          "comfortable": "Bekvämt",
+          "pleasant": "Behagligt",
+          "dry": "Torrt",
+          "very_dry": "Mycket torrt"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "entity": {
+    "sensor": {
+      "clouds": {
+        "default": "mdi:clouds"
+      },
+      "thunderstorm_probability": {
+        "default": "mdi:flash-alert"
+      },
+      "metadata": {
+        "default": "mdi:information"
+      },
+      "frost_risk": {
+        "default": "mdi:snowflake-alert"
+      },
+      "slippery_risk": {
+        "default": "mdi:car-brake-alert"
+      },
+      "impact_severity": {
+        "default": "mdi:alert-circle"
+      },
+      "practical_clothing": {
+        "default": "mdi:hanger"
+      },
+      "practical_sleep": {
+        "default": "mdi:bed"
+      },
+      "practical_exercise": {
+        "default": "mdi:run"
+      },
+      "exercise_perception": {
+        "default": "mdi:run-fast"
+      },
+      "thermal_comfort": {
+        "default": "mdi:thermometer-lines"
+      },
+      "thermal_humidity": {
+        "default": "mdi:water-percent"
+      },
+      "thermal_heat_stress": {
+        "default": "mdi:heat-wave"
+      },
+      "heat_stress_perception": {
+        "default": "mdi:sun-thermometer-outline"
+      },
+      "humidity_perception": {
+        "default": "mdi:water-percent"
+      },
+      "safety_fog_probability": {
+        "default": "mdi:weather-fog"
+      },
+      "black_ice_risk": {
+        "default": "mdi:snowflake-alert"
+      },
+      "weather_change_alert": {
+        "default": "mdi:alert-circle-outline"
+      }
+    },
+    "binary_sensor": {
+      "frost_possible": {
+        "default": "mdi:snowflake"
+      },
+      "slippery_conditions": {
+        "default": "mdi:car-brake-alert"
+      }
+    }
+  }
+}
